@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - LOU Market</title>
+    <link rel="icon" href="img/lou.png" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      /* Reset and Base Styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      :root {
+        --gold-brown: #d4a017; /* Gold brown color */
+        --dark-brown: #8b4513;
+        --light-gold: #f5deb3;
+        --light-bg: #fff8dc;
+        --dark-text: #333;
+        --light-text: #fff;
+        --error-color: #e74c3c;
+        --success-color: #2ecc71;
+      }
+
+      body {
+        background-color: var(--light-bg);
+        color: var(--dark-text);
+        line-height: 1.6;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      /* Navigation Bar */
+      .navbar {
+        background-color: var(--gold-brown);
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+      }
+
+      .logo i {
+        font-size: 2.2rem;
+        color: var(--dark-brown);
+        margin-right: 10px;
+      }
+
+      .logo-text {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--dark-brown);
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+        align-items: center;
+      }
+
+      .nav-menu li {
+        margin-left: 1.5rem;
+      }
+
+      .nav-menu a {
+        text-decoration: none;
+        color: var(--dark-brown);
+        font-weight: 600;
+        font-size: 1.1rem;
+        padding: 0.5rem 0.8rem;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+      }
+
+      .nav-menu a:hover {
+        background-color: var(--dark-brown);
+        color: var(--light-gold);
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.8rem;
+        color: var(--dark-brown);
+        cursor: pointer;
+      }
+
+      /* Main Content */
+      .main-content {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1.5rem;
+      }
+
+      /* Login Container */
+      .login-container {
+        width: 100%;
+        max-width: 450px;
+        background-color: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        padding: 2.5rem;
+        animation: fadeIn 0.5s ease-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .login-header {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .login-header i {
+        font-size: 3.5rem;
+        color: var(--gold-brown);
+        margin-bottom: 1rem;
+      }
+
+      .login-header h1 {
+        font-size: 2rem;
+        color: var(--dark-brown);
+        margin-bottom: 0.5rem;
+      }
+
+      .login-header p {
+        color: #666;
+        font-size: 1rem;
+      }
+
+      /* Form Styles */
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: var(--dark-brown);
+      }
+
+      .form-group label .required {
+        color: var(--error-color);
+      }
+
+      .input-with-icon {
+        position: relative;
+      }
+
+      .input-with-icon i {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--gold-brown);
+        font-size: 1.2rem;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 0.9rem 1rem 0.9rem 3rem;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: all 0.3s;
+      }
+
+      .form-group input:focus {
+        outline: none;
+        border-color: var(--gold-brown);
+        box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.2);
+      }
+
+      .error-message {
+        color: var(--error-color);
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+        display: none;
+      }
+
+      .form-group.error input {
+        border-color: var(--error-color);
+      }
+
+      .form-group.error .error-message {
+        display: block;
+      }
+
+      .password-toggle {
+        position: absolute;
+        right: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: #777;
+        cursor: pointer;
+        font-size: 1.1rem;
+      }
+
+      /* Remember & Forgot */
+      .form-options {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        font-size: 0.95rem;
+      }
+
+      .remember-me {
+        display: flex;
+        align-items: center;
+      }
+
+      .remember-me input {
+        margin-right: 0.5rem;
+      }
+
+      .forgot-password {
+        color: var(--gold-brown);
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s;
+      }
+
+      .forgot-password:hover {
+        color: var(--dark-brown);
+        text-decoration: underline;
+      }
+
+      /* Login Button */
+      .login-button {
+        width: 100%;
+        background-color: var(--gold-brown);
+        color: var(--dark-brown);
+        border: none;
+        padding: 1rem;
+        font-size: 1.1rem;
+        font-weight: 700;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .login-button:hover {
+        background-color: #c19113;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(212, 160, 23, 0.3);
+      }
+
+      .login-button:disabled {
+        background-color: #ccc;
+        color: #666;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+
+      /* Divider */
+      .divider {
+        display: flex;
+        align-items: center;
+        margin: 1.5rem 0;
+        color: #777;
+      }
+
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background-color: #e0e0e0;
+      }
+
+      .divider span {
+        padding: 0 1rem;
+        font-size: 0.9rem;
+      }
+
+      /* Social Login */
+      .social-login {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .social-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        padding: 0.9rem;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        background-color: white;
+        color: var(--dark-text);
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .social-button:hover {
+        border-color: var(--gold-brown);
+        transform: translateY(-2px);
+      }
+
+      .social-button.google {
+        color: #DB4437;
+      }
+
+      .social-button.facebook {
+        color: #4267B2;
+      }
+
+      /* Register Link */
+      .register-link {
+        text-align: center;
+        margin-top: 1.5rem;
+        font-size: 0.95rem;
+        color: #666;
+      }
+
+      .register-link a {
+        color: var(--gold-brown);
+        font-weight: 700;
+        text-decoration: none;
+        margin-left: 0.5rem;
+        transition: color 0.3s;
+      }
+
+      .register-link a:hover {
+        color: var(--dark-brown);
+        text-decoration: underline;
+      }
+
+      /* Modal Success */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+      }
+
+      .modal-overlay.active {
+        display: flex;
+      }
+
+      .success-modal {
+        background-color: white;
+        border-radius: 15px;
+        width: 100%;
+        max-width: 400px;
+        padding: 2.5rem;
+        text-align: center;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        animation: modalFadeIn 0.3s ease-out;
+      }
+
+      @keyframes modalFadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .success-icon {
+        font-size: 3.5rem;
+        color: var(--success-color);
+        margin-bottom: 1.5rem;
+      }
+
+      .success-modal h2 {
+        color: var(--dark-brown);
+        margin-bottom: 1rem;
+      }
+
+      .success-modal p {
+        margin-bottom: 1.5rem;
+        color: #555;
+        line-height: 1.6;
+      }
+
+      .btn-continue {
+        background-color: var(--gold-brown);
+        color: var(--dark-brown);
+        border: none;
+        padding: 0.8rem 2rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .btn-continue:hover {
+        background-color: #c19113;
+      }
+
+      /* Footer */
+      .footer {
+        background-color: var(--gold-brown);
+        color: var(--dark-brown);
+        padding: 2rem 2rem 1.5rem;
+        margin-top: auto;
+      }
+
+      .footer-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .footer-section h3 {
+        font-size: 1.3rem;
+        margin-bottom: 1.2rem;
+        position: relative;
+        padding-bottom: 0.5rem;
+      }
+
+      .footer-section h3::after {
+        content: "";
+        position: absolute;
+        width: 40px;
+        height: 3px;
+        background-color: var(--dark-brown);
+        bottom: 0;
+        left: 0;
+      }
+
+      .footer-section p,
+      .footer-section li {
+        margin-bottom: 0.6rem;
+        font-size: 0.9rem;
+      }
+
+      .footer-section ul {
+        list-style: none;
+      }
+
+      .footer-section li a {
+        color: var(--dark-brown);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-section li a:hover {
+        color: #5a2d0c;
+        text-decoration: underline;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--dark-brown);
+        max-width: 1400px;
+        margin: 0 auto;
+        font-size: 0.85rem;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 992px) {
+        .footer-content {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .navbar {
+          padding: 1rem;
+          flex-wrap: wrap;
+        }
+
+        .mobile-menu-btn {
+          display: block;
+        }
+
+        .nav-menu {
+          display: none;
+          flex-direction: column;
+          width: 100%;
+          margin-top: 1rem;
+          background-color: var(--gold-brown);
+          padding: 1rem 0;
+        }
+
+        .nav-menu.active {
+          display: flex;
+        }
+
+        .nav-menu li {
+          margin: 0.5rem 0;
+          width: 100%;
+          text-align: center;
+        }
+
+        .login-container {
+          padding: 2rem 1.5rem;
+        }
+
+        .login-header h1 {
+          font-size: 1.8rem;
+        }
+
+        .form-options {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.8rem;
+        }
+
+        .footer-content {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .logo-text {
+          font-size: 1.5rem;
+        }
+
+        .login-container {
+          padding: 1.5rem 1.2rem;
+        }
+
+        .login-header i {
+          font-size: 3rem;
+        }
+
+        .login-header h1 {
+          font-size: 1.6rem;
+        }
+
+        .social-login {
+          flex-direction: column;
+        }
+
+        .social-button {
+          padding: 0.8rem;
+          font-size: 0.9rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="logo">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="logo-text">LOU Market</span>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li>
+          <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        </li>
+        <li>
+          <a href="#"><i class="fas fa-user"></i> Account</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="login-container">
+        <div class="login-header">
+          <i class="fas fa-user-circle"></i>
+          <h1>Masuk ke Akun Anda</h1>
+          <p>Silakan masukkan email dan password untuk masuk</p>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm">
+          <!-- Email Input -->
+          <div class="form-group" id="emailGroup">
+            <label for="email">Email <span class="required">*</span></label>
+            <div class="input-with-icon">
+              <i class="fas fa-envelope"></i>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="contoh@email.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <div class="error-message" id="emailError">
+              Email harus diisi dan valid
+            </div>
+          </div>
+
+          <!-- Password Input -->
+          <div class="form-group" id="passwordGroup">
+            <label for="password">Password <span class="required">*</span></label>
+            <div class="input-with-icon">
+              <i class="fas fa-lock"></i>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Masukkan password"
+                autocomplete="current-password"
+                required
+              />
+              <button type="button" class="password-toggle" id="togglePassword">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+            <div class="error-message" id="passwordError">
+              Password harus diisi
+            </div>
+          </div>
+
+          <!-- Remember & Forgot -->
+          <div class="form-options">
+            <div class="remember-me">
+              <input type="checkbox" id="rememberMe" name="rememberMe" />
+              <label for="rememberMe">Ingat saya</label>
+            </div>
+            <a href="#" class="forgot-password">Lupa password?</a>
+          </div>
+
+          <!-- Login Button -->
+          <button type="submit" class="login-button" id="loginButton">
+            <i class="fas fa-sign-in-alt"></i> Masuk
+          </button>
+
+          <!-- Divider -->
+          <div class="divider">
+            <span>Atau masuk dengan</span>
+          </div>
+
+          <!-- Social Login -->
+          <div class="social-login">
+            <button type="button" class="social-button google" id="googleLogin">
+              <i class="fab fa-google"></i>
+              <span>Google</span>
+            </button>
+            <button type="button" class="social-button facebook" id="facebookLogin">
+              <i class="fab fa-facebook-f"></i>
+              <span>Facebook</span>
+            </button>
+          </div>
+
+          <!-- Register Link -->
+          <div class="register-link">
+            Belum punya akun?
+            <a href="#">Daftar sekarang</a>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+      <div class="success-modal">
+        <div class="success-icon">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <h2>Login Berhasil!</h2>
+        <p>Selamat datang kembali di LOU Market. Anda akan diarahkan ke halaman utama.</p>
+        <button class="btn-continue" id="continueButton">Lanjutkan</button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>LOU Market</h3>
+          <p>
+            Your trusted online marketplace for quality products at affordable
+            prices.
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#">Categories</a></li>
+            <li><a href="#">Best Sellers</a></li>
+            <li><a href="#">Special Offers</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>Customer Service</h3>
+          <ul>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Shipping Policy</a></li>
+            <li><a href="#">Return Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>Connect With Us</h3>
+          <p>Follow us on social media</p>
+          <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+            <a href="#" style="color: var(--dark-brown); font-size: 1.5rem;">
+              <i class="fab fa-facebook"></i>
+            </a>
+            <a href="#" style="color: var(--dark-brown); font-size: 1.5rem;">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" style="color: var(--dark-brown); font-size: 1.5rem;">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#" style="color: var(--dark-brown); font-size: 1.5rem;">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          &copy; 2026 LOU Market. All rights reserved. | Designed with
+          <i class="fas fa-heart" style="color: #8b4513"></i>
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile menu toggle
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const navMenu = document.getElementById("navMenu");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
+        const icon = mobileMenuBtn.querySelector("i");
+        if (navMenu.classList.contains("active")) {
+          icon.classList.remove("fa-bars");
+          icon.classList.add("fa-times");
+        } else {
+          icon.classList.remove("fa-times");
+          icon.classList.add("fa-bars");
+        }
+      });
+
+      // Close mobile menu when clicking on a link
+      const navLinks = document.querySelectorAll(".nav-menu a");
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          navMenu.classList.remove("active");
+          const icon = mobileMenuBtn.querySelector("i");
+          icon.classList.remove("fa-times");
+          icon.classList.add("fa-bars");
+        });
+      });
+
+      // DOM Elements
+      const loginForm = document.getElementById("loginForm");
+      const emailInput = document.getElementById("email");
+      const passwordInput = document.getElementById("password");
+      const togglePasswordBtn = document.getElementById("togglePassword");
+      const loginButton = document.getElementById("loginButton");
+      const successModal = document.getElementById("successModal");
+      const continueButton = document.getElementById("continueButton");
+      const googleLoginBtn = document.getElementById("googleLogin");
+      const facebookLoginBtn = document.getElementById("facebookLogin");
+      const forgotPasswordLink = document.querySelector(".forgot-password");
+      
+      // Error elements
+      const emailError = document.getElementById("emailError");
+      const passwordError = document.getElementById("passwordError");
+      const emailGroup = document.getElementById("emailGroup");
+      const passwordGroup = document.getElementById("passwordGroup");
+
+      // Toggle password visibility
+      togglePasswordBtn.addEventListener("click", () => {
+        const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
+        passwordInput.setAttribute("type", type);
+        
+        // Toggle eye icon
+        const icon = togglePasswordBtn.querySelector("i");
+        if (type === "text") {
+          icon.classList.remove("fa-eye");
+          icon.classList.add("fa-eye-slash");
+        } else {
+          icon.classList.remove("fa-eye-slash");
+          icon.classList.add("fa-eye");
+        }
+      });
+
+      // Validation functions
+      function validateEmail() {
+        const email = emailInput.value.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        
+        if (email === "") {
+          emailGroup.classList.add("error");
+          emailError.textContent = "Email harus diisi";
+          return false;
+        } else if (!emailRegex.test(email)) {
+          emailGroup.classList.add("error");
+          emailError.textContent = "Format email tidak valid";
+          return false;
+        } else {
+          emailGroup.classList.remove("error");
+          return true;
+        }
+      }
+
+      function validatePassword() {
+        const password = passwordInput.value.trim();
+        
+        if (password === "") {
+          passwordGroup.classList.add("error");
+          passwordError.textContent = "Password harus diisi";
+          return false;
+        } else if (password.length < 6) {
+          passwordGroup.classList.add("error");
+          passwordError.textContent = "Password minimal 6 karakter";
+          return false;
+        } else {
+          passwordGroup.classList.remove("error");
+          return true;
+        }
+      }
+
+      // Real-time validation
+      emailInput.addEventListener("blur", validateEmail);
+      passwordInput.addEventListener("blur", validatePassword);
+
+      // Login form submission
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        
+        // Validate form
+        const isEmailValid = validateEmail();
+        const isPasswordValid = validatePassword();
+        
+        if (isEmailValid && isPasswordValid) {
+          // Show loading state
+          loginButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+          loginButton.disabled = true;
+
+          setTimeout(() => {
+    window.location.href = "admin.html";
+  }, 1500);
+          
+          // Simulate API call delay
+          setTimeout(() => {
+            // Get form values
+            const email = emailInput.value.trim();
+            const password = passwordInput.value.trim();
+            const rememberMe = document.getElementById("rememberMe").checked;
+            
+            // In a real application, you would send this data to a server
+            console.log("Login attempt:", {
+              email,
+              password,
+              rememberMe
+            });
+            
+            // For demo purposes, we'll simulate successful login
+            // In real app, you would check credentials from server response
+            if (email && password) {
+              // Show success modal
+              successModal.classList.add("active");
+              document.body.style.overflow = "hidden";
+            }
+            
+            // Reset button state
+            loginButton.innerHTML = '<i class="fas fa-sign-in-alt"></i> Masuk';
+            loginButton.disabled = false;
+          }, 1500);
+        } else {
+          // Scroll to first error
+          const firstError = document.querySelector(".form-group.error");
+          if (firstError) {
+            firstError.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
+      });
+
+      // Continue button in modal
+      continueButton.addEventListener("click", () => {
+        successModal.classList.remove("active");
+        document.body.style.overflow = "auto";
+        
+        // In a real application, you would redirect to home page
+        alert("Login berhasil! Anda akan diarahkan ke halaman utama.");
+        // window.location.href = "index.html";
+      });
+
+      // Social login buttons
+      googleLoginBtn.addEventListener("click", () => {
+        alert("Login dengan Google dipilih. Dalam aplikasi nyata, ini akan membuka OAuth flow.");
+        // window.location.href = "/auth/google"; // Example redirect
+      });
+
+      facebookLoginBtn.addEventListener("click", () => {
+        alert("Login dengan Facebook dipilih. Dalam aplikasi nyata, ini akan membuka OAuth flow.");
+        // window.location.href = "/auth/facebook"; // Example redirect
+      });
+
+      // Forgot password link
+      forgotPasswordLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        const email = prompt("Masukkan email Anda untuk reset password:");
+        
+        if (email) {
+          // Validate email
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (emailRegex.test(email)) {
+            alert(`Instruksi reset password telah dikirim ke ${email}`);
+            // In a real app, you would send reset email
+          } else {
+            alert("Email tidak valid. Silakan coba lagi.");
+          }
+        }
+      });
+
+      // Close modal when clicking outside
+      successModal.addEventListener("click", (e) => {
+        if (e.target === successModal) {
+          successModal.classList.remove("active");
+          document.body.style.overflow = "auto";
+        }
+      });
+
+      // Close modal with Escape key
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && successModal.classList.contains("active")) {
+          successModal.classList.remove("active");
+          document.body.style.overflow = "auto";
+        }
+      });
+
+      // Demo account suggestion
+      window.addEventListener("load", () => {
+        // For demo purposes, pre-fill with demo credentials
+        emailInput.value = "demo@loumarket.com";
+        passwordInput.value = "demo123";
+        
+        // Show a hint (optional)
+        console.log("Demo credentials: demo@loumarket.com / demo123");
+      });
+    </script>
+  </body>
+</html>

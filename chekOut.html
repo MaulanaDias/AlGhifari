@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout - LOU Market</title>
+    <link rel="icon" href="img/lou.png" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      /* Reset and Base Styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      :root {
+        --gold-brown: #d4a017; /* Gold brown color */
+        --dark-brown: #8b4513;
+        --light-gold: #f5deb3;
+        --light-bg: #fff8dc;
+        --dark-text: #333;
+        --light-text: #fff;
+        --error-color: #e74c3c;
+        --success-color: #2ecc71;
+      }
+
+      body {
+        background-color: var(--light-bg);
+        color: var(--dark-text);
+        line-height: 1.6;
+      }
+
+      /* Navigation Bar */
+      .navbar {
+        background-color: var(--gold-brown);
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+      }
+
+      .logo i {
+        font-size: 2.2rem;
+        color: var(--dark-brown);
+        margin-right: 10px;
+      }
+
+      .logo-text {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--dark-brown);
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+        align-items: center;
+      }
+
+      .nav-menu li {
+        margin-left: 1.5rem;
+      }
+
+      .nav-menu a {
+        text-decoration: none;
+        color: var(--dark-brown);
+        font-weight: 600;
+        font-size: 1.1rem;
+        padding: 0.5rem 0.8rem;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+      }
+
+      .nav-menu a:hover {
+        background-color: var(--dark-brown);
+        color: var(--light-gold);
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.8rem;
+        color: var(--dark-brown);
+        cursor: pointer;
+      }
+
+      /* Container Section */
+      .container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 0 1.5rem;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 2.5rem;
+        color: var(--dark-brown);
+        font-size: 2.2rem;
+        position: relative;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        width: 100px;
+        height: 4px;
+        background-color: var(--gold-brown);
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      /* Checkout Layout */
+      .checkout-container {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .checkout-section {
+        background-color: white;
+        border-radius: 10px;
+        padding: 2rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        margin-bottom: 2rem;
+      }
+
+      .checkout-section h3 {
+        font-size: 1.5rem;
+        color: var(--dark-brown);
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.8rem;
+        border-bottom: 2px solid var(--light-gold);
+      }
+
+      /* Form Styles */
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: var(--dark-brown);
+      }
+
+      .form-group label .required {
+        color: var(--error-color);
+      }
+
+      .form-group input[type="text"],
+      .form-group input[type="tel"],
+      .form-group input[type="email"],
+      .form-group textarea {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: var(--gold-brown);
+        box-shadow: 0 0 0 2px rgba(212, 160, 23, 0.2);
+      }
+
+      .form-group textarea {
+        min-height: 100px;
+        resize: vertical;
+      }
+
+      .error-message {
+        color: var(--error-color);
+        font-size: 0.9rem;
+        margin-top: 0.3rem;
+        display: none;
+      }
+
+      .form-group.error input,
+      .form-group.error textarea {
+        border-color: var(--error-color);
+      }
+
+      .form-group.error .error-message {
+        display: block;
+      }
+
+      /* Size Selection */
+      .size-options {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .size-option {
+        flex: 1;
+        min-width: 70px;
+      }
+
+      .size-option input[type="radio"] {
+        display: none;
+      }
+
+      .size-option label {
+        display: block;
+        padding: 1rem;
+        text-align: center;
+        background-color: #f9f9f9;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-weight: 700;
+      }
+
+      .size-option input[type="radio"]:checked + label {
+        background-color: var(--gold-brown);
+        color: var(--dark-brown);
+        border-color: var(--dark-brown);
+      }
+
+      /* Payment Methods */
+      .payment-options {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .payment-option {
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        background-color: #f9f9f9;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .payment-option:hover {
+        background-color: #f0f0f0;
+      }
+
+      .payment-option input[type="radio"] {
+        margin-right: 1rem;
+        transform: scale(1.2);
+      }
+
+      .payment-icon {
+        font-size: 1.8rem;
+        margin-right: 1rem;
+        width: 40px;
+        text-align: center;
+      }
+
+      .payment-details {
+        flex-grow: 1;
+      }
+
+      .payment-details h4 {
+        font-size: 1.1rem;
+        color: var(--dark-brown);
+        margin-bottom: 0.2rem;
+      }
+
+      .payment-details p {
+        font-size: 0.9rem;
+        color: #666;
+      }
+
+      /* Order Summary */
+      .order-summary {
+        position: sticky;
+        top: 100px;
+      }
+
+      .summary-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px dashed #ddd;
+      }
+
+      .summary-item.total {
+        border-bottom: 2px solid var(--dark-brown);
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--dark-brown);
+        margin-top: 1rem;
+      }
+
+      .product-summary {
+        display: flex;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid #eee;
+      }
+
+      .product-summary img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-right: 1rem;
+      }
+
+      .product-info-summary h4 {
+        font-size: 1.1rem;
+        color: var(--dark-brown);
+        margin-bottom: 0.5rem;
+      }
+
+      .product-info-summary p {
+        color: #666;
+        font-size: 0.9rem;
+      }
+
+      /* Pay Button */
+      .pay-button-container {
+        margin-top: 2rem;
+      }
+
+      .btn-pay {
+        width: 100%;
+        background-color: var(--gold-brown);
+        color: var(--dark-brown);
+        border: none;
+        padding: 1.2rem;
+        font-size: 1.3rem;
+        font-weight: 700;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8rem;
+      }
+
+      .btn-pay:hover {
+        background-color: #c19113;
+        transform: translateY(-3px);
+        box-shadow: 0 7px 15px rgba(212, 160, 23, 0.3);
+      }
+
+      .btn-pay:disabled {
+        background-color: #ccc;
+        color: #666;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+
+      /* Footer */
+      .footer {
+        background-color: var(--gold-brown);
+        color: var(--dark-brown);
+        padding: 3rem 2rem 1.5rem;
+        margin-top: 3rem;
+      }
+
+      .footer-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .footer-section h3 {
+        font-size: 1.4rem;
+        margin-bottom: 1.5rem;
+        position: relative;
+        padding-bottom: 0.5rem;
+      }
+
+      .footer-section h3::after {
+        content: "";
+        position: absolute;
+        width: 40px;
+        height: 3px;
+        background-color: var(--dark-brown);
+        bottom: 0;
+        left: 0;
+      }
+
+      .footer-section p,
+      .footer-section li {
+        margin-bottom: 0.8rem;
+        font-size: 1rem;
+      }
+
+      .footer-section ul {
+        list-style: none;
+      }
+
+      .footer-section li a {
+        color: var(--dark-brown);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-section li a:hover {
+        color: #5a2d0c;
+        text-decoration: underline;
+      }
+
+      .payment-methods {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .payment-icon-footer {
+        font-size: 2.2rem;
+        background-color: white;
+        padding: 0.5rem;
+        border-radius: 5px;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .gift-info {
+        background-color: var(--light-gold);
+        padding: 1rem;
+        border-radius: 8px;
+        margin-top: 1rem;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--dark-brown);
+        max-width: 1400px;
+        margin: 0 auto;
+        font-size: 0.9rem;
+      }
+
+      /* Modal Success */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+      }
+
+      .modal-overlay.active {
+        display: flex;
+      }
+
+      .success-modal {
+        background-color: white;
+        border-radius: 15px;
+        width: 100%;
+        max-width: 500px;
+        padding: 2.5rem;
+        text-align: center;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        animation: modalFadeIn 0.3s ease-out;
+      }
+
+      @keyframes modalFadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .success-icon {
+        font-size: 4rem;
+        color: var(--success-color);
+        margin-bottom: 1.5rem;
+      }
+
+      .success-modal h2 {
+        color: var(--dark-brown);
+        margin-bottom: 1rem;
+      }
+
+      .success-modal p {
+        margin-bottom: 1.5rem;
+        color: #555;
+        line-height: 1.6;
+      }
+
+      .btn-continue {
+        background-color: var(--gold-brown);
+        color: var(--dark-brown);
+        border: none;
+        padding: 0.8rem 2rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .btn-continue:hover {
+        background-color: #c19113;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 992px) {
+        .checkout-container {
+          grid-template-columns: 1fr;
+        }
+
+        .order-summary {
+          position: static;
+        }
+
+        .footer-content {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .navbar {
+          padding: 1rem;
+          flex-wrap: wrap;
+        }
+
+        .mobile-menu-btn {
+          display: block;
+        }
+
+        .nav-menu {
+          display: none;
+          flex-direction: column;
+          width: 100%;
+          margin-top: 1rem;
+          background-color: var(--gold-brown);
+          padding: 1rem 0;
+        }
+
+        .nav-menu.active {
+          display: flex;
+        }
+
+        .nav-menu li {
+          margin: 0.5rem 0;
+          width: 100%;
+          text-align: center;
+        }
+
+        .checkout-section {
+          padding: 1.5rem;
+        }
+
+        .size-options {
+          justify-content: center;
+        }
+
+        .size-option {
+          min-width: 60px;
+        }
+
+        .footer-content {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .container {
+          padding: 0 1rem;
+        }
+
+        .section-title {
+          font-size: 1.8rem;
+        }
+
+        .logo-text {
+          font-size: 1.5rem;
+        }
+
+        .size-option label {
+          padding: 0.8rem 0.5rem;
+        }
+
+        .payment-option {
+          padding: 0.8rem;
+        }
+
+        .payment-icon {
+          font-size: 1.5rem;
+          margin-right: 0.8rem;
+          width: 30px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="logo">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="logo-text">LOU Market</span>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li>
+          <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        </li>
+        <li>
+          <a href="#"><i class="fas fa-info-circle"></i> About</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container">
+      <h2 class="section-title">Checkout</h2>
+
+      <div class="checkout-container">
+        <!-- Left Column: Checkout Form -->
+        <div class="checkout-left">
+          <!-- Shipping Information -->
+          <div class="checkout-section">
+            <h3>Informasi Pengiriman</h3>
+            
+            <div class="form-group">
+              <label for="fullName">Nama Lengkap <span class="required">*</span></label>
+              <input type="text" id="fullName" placeholder="Masukkan nama lengkap Anda" required>
+              <div class="error-message" id="fullNameError">Nama lengkap harus diisi</div>
+            </div>
+
+            <div class="form-group">
+              <label for="address">Alamat Tujuan <span class="required">*</span></label>
+              <textarea id="address" placeholder="Masukkan alamat lengkap pengiriman" required></textarea>
+              <div class="error-message" id="addressError">Alamat tujuan harus diisi</div>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Nomor WhatsApp <span class="required">*</span></label>
+              <input type="tel" id="phone" placeholder="Contoh: 081234567890" required>
+              <div class="error-message" id="phoneError">Nomor WhatsApp harus diisi dan valid</div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email (Opsional)</label>
+              <input type="email" id="email" placeholder="Contoh: nama@email.com">
+              <div class="error-message" id="emailError">Format email tidak valid</div>
+            </div>
+          </div>
+
+          <!-- Size Selection -->
+          <div class="checkout-section">
+            <h3>Pilih Ukuran <span style="color: var(--error-color); font-size: 1rem;">*</span></h3>
+            <div class="form-group">
+              <div class="size-options">
+                <div class="size-option">
+                  <input type="radio" id="size-s" name="size" value="S" required>
+                  <label for="size-s">S</label>
+                </div>
+                <div class="size-option">
+                  <input type="radio" id="size-m" name="size" value="M" required>
+                  <label for="size-m">M</label>
+                </div>
+                <div class="size-option">
+                  <input type="radio" id="size-l" name="size" value="L" required>
+                  <label for="size-l">L</label>
+                </div>
+                <div class="size-option">
+                  <input type="radio" id="size-xl" name="size" value="XL" required>
+                  <label for="size-xl">XL</label>
+                </div>
+                <div class="size-option">
+                  <input type="radio" id="size-xxl" name="size" value="XXL" required>
+                  <label for="size-xxl">XXL</label>
+                </div>
+              </div>
+              <div class="error-message" id="sizeError">Silakan pilih ukuran</div>
+            </div>
+          </div>
+
+          <!-- Payment Method -->
+          <div class="checkout-section">
+            <h3>Metode Pembayaran <span style="color: var(--error-color); font-size: 1rem;">*</span></h3>
+            <div class="form-group">
+              <div class="payment-options">
+                <!-- QRIS -->
+                <div class="payment-option">
+                  <input type="radio" id="payment-qris" name="payment" value="QRIS" required>
+                  <div class="payment-icon" style="color: #00a650;">
+                    <i class="fas fa-qrcode"></i>
+                  </div>
+                  <div class="payment-details">
+                    <h4>QRIS</h4>
+                    <p>Bayar dengan scan QR code via berbagai aplikasi e-wallet</p>
+                  </div>
+                </div>
+
+                <!-- Virtual Account BCA -->
+                <div class="payment-option">
+                  <input type="radio" id="payment-bca" name="payment" value="BCA" required>
+                  <div class="payment-icon" style="color: #0066a0;">
+                    <i class="fas fa-university"></i>
+                  </div>
+                  <div class="payment-details">
+                    <h4>Virtual Account BCA</h4>
+                    <p>Bayar dengan transfer ke virtual account Bank BCA</p>
+                  </div>
+                </div>
+
+                <!-- Virtual Account Mandiri -->
+                <div class="payment-option">
+                  <input type="radio" id="payment-mandiri" name="payment" value="Mandiri" required>
+                  <div class="payment-icon" style="color: #0053a0;">
+                    <i class="fas fa-university"></i>
+                  </div>
+                  <div class="payment-details">
+                    <h4>Virtual Account Mandiri</h4>
+                    <p>Bayar dengan transfer ke virtual account Bank Mandiri</p>
+                  </div>
+                </div>
+
+                <!-- Virtual Account BRI -->
+                <div class="payment-option">
+                  <input type="radio" id="payment-bri" name="payment" value="BRI" required>
+                  <div class="payment-icon" style="color: #00529c;">
+                    <i class="fas fa-university"></i>
+                  </div>
+                  <div class="payment-details">
+                    <h4>Virtual Account BRI</h4>
+                    <p>Bayar dengan transfer ke virtual account Bank BRI</p>
+                  </div>
+                </div>
+
+                <!-- Virtual Account BNI -->
+                <div class="payment-option">
+                  <input type="radio" id="payment-bni" name="payment" value="BNI" required>
+                  <div class="payment-icon" style="color: #004b8d;">
+                    <i class="fas fa-university"></i>
+                  </div>
+                  <div class="payment-details">
+                    <h4>Virtual Account BNI</h4>
+                    <p>Bayar dengan transfer ke virtual account Bank BNI</p>
+                  </div>
+                </div>
+
+                <!-- Virtual Account BSI -->
+                <div class="payment-option">
+                  <input type="radio" id="payment-bsi" name="payment" value="BSI" required>
+                  <div class="payment-icon" style="color: #009639;">
+                    <i class="fas fa-university"></i>
+                  </div>
+                  <div class="payment-details">
+                    <h4>Virtual Account BSI</h4>
+                    <p>Bayar dengan transfer ke virtual account Bank BSI</p>
+                  </div>
+                </div>
+              </div>
+              <div class="error-message" id="paymentError">Silakan pilih metode pembayaran</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Order Summary -->
+        <div class="order-summary">
+          <div class="checkout-section">
+            <h3>Ringkasan Pesanan</h3>
+            
+            <!-- Product Summary -->
+            <div class="product-summary">
+              <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Premium White T-Shirt">
+              <div class="product-info-summary">
+                <h4>Premium White T-Shirt</h4>
+                <p>Warna: Putih</p>
+                <p>Jumlah: 1</p>
+              </div>
+            </div>
+
+            <!-- Order Details -->
+            <div class="summary-item">
+              <span>Subtotal</span>
+              <span>Rp74.800</span>
+            </div>
+            <div class="summary-item">
+              <span>Ongkos Kirim</span>
+              <span>Rp15.000</span>
+            </div>
+            <div class="summary-item">
+              <span>Biaya Layanan</span>
+              <span>Rp2.500</span>
+            </div>
+            <div class="summary-item total">
+              <span>Total Pembayaran</span>
+              <span>Rp92.300</span>
+            </div>
+
+            <!-- Important Notice -->
+            <div style="background-color: #fff8e1; padding: 1rem; border-radius: 8px; margin-top: 1.5rem; border-left: 4px solid var(--gold-brown);">
+              <p style="font-size: 0.9rem; color: #5d4037; margin: 0;">
+                <strong>Perhatian:</strong> Ukuran dan metode pembayaran wajib dipilih sebelum melanjutkan pembayaran.
+              </p>
+            </div>
+
+            <!-- Pay Button -->
+            <div class="pay-button-container">
+              <button class="btn-pay" id="payButton">
+                <i class="fas fa-lock"></i> Bayar Sekarang
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+      <div class="success-modal">
+        <div class="success-icon">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <h2>Pembayaran Berhasil!</h2>
+        <p>Terima kasih telah berbelanja di LOU Market. Pesanan Anda sedang diproses dan akan dikirimkan ke alamat yang telah Anda tentukan.</p>
+        <p>Detail pesanan dan informasi pengiriman akan dikirimkan ke WhatsApp dan email Anda.</p>
+        <button class="btn-continue" id="continueButton">Lanjutkan Belanja</button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>LOU Market</h3>
+          <p>
+            Your trusted online marketplace for quality products at affordable
+            prices. We connect buyers with sellers worldwide.
+          </p>
+          <div class="gift-info">
+            <p><strong>Gift Services Available!</strong></p>
+            <p>
+              We offer gift wrapping and direct shipping to recipients. Perfect
+              for birthdays, holidays, and special occasions.
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#">Best Sellers</a></li>
+            <li><a href="#">New Arrivals</a></li>
+            <li><a href="#">Special Offers</a></li>
+            <li><a href="#">Gift Cards</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>Customer Service</h3>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Shipping Policy</a></li>
+            <li><a href="#">Return Policy</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>Payment Methods</h3>
+          <p>We accept all major payment methods:</p>
+          <div class="payment-methods">
+            <i class="fab fa-cc-visa payment-icon-footer" style="color: #1a1f71"></i>
+            <i
+              class="fab fa-cc-mastercard payment-icon-footer"
+              style="color: #eb001b"
+            ></i>
+            <i class="fab fa-cc-paypal payment-icon-footer" style="color: #003087"></i>
+            <i class="fab fa-cc-apple-pay payment-icon-footer" style="color: #000"></i>
+            <i
+              class="fab fa-cc-amazon-pay payment-icon-footer"
+              style="color: #ff9900"
+            ></i>
+            <i
+              class="fab fa-google-pay payment-icon-footer"
+              style="color: #4285f4"
+            ></i>
+          </div>
+          <p>Secure payment processing with 256-bit encryption.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          &copy; 2026 LOU Market. All rights reserved. | Designed with
+          <i class="fas fa-heart" style="color: #8b4513"></i>
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile menu toggle
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const navMenu = document.getElementById("navMenu");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
+        const icon = mobileMenuBtn.querySelector("i");
+        if (navMenu.classList.contains("active")) {
+          icon.classList.remove("fa-bars");
+          icon.classList.add("fa-times");
+        } else {
+          icon.classList.remove("fa-times");
+          icon.classList.add("fa-bars");
+        }
+      });
+
+      // Close mobile menu when clicking on a link
+      const navLinks = document.querySelectorAll(".nav-menu a");
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          navMenu.classList.remove("active");
+          const icon = mobileMenuBtn.querySelector("i");
+          icon.classList.remove("fa-times");
+          icon.classList.add("fa-bars");
+        });
+      });
+
+      // Form validation and checkout functionality
+      const payButton = document.getElementById("payButton");
+      const successModal = document.getElementById("successModal");
+      const continueButton = document.getElementById("continueButton");
+      
+      // Form elements
+      const fullNameInput = document.getElementById("fullName");
+      const addressInput = document.getElementById("address");
+      const phoneInput = document.getElementById("phone");
+      const emailInput = document.getElementById("email");
+      const sizeInputs = document.querySelectorAll('input[name="size"]');
+      const paymentInputs = document.querySelectorAll('input[name="payment"]');
+      
+      // Error elements
+      const fullNameError = document.getElementById("fullNameError");
+      const addressError = document.getElementById("addressError");
+      const phoneError = document.getElementById("phoneError");
+      const emailError = document.getElementById("emailError");
+      const sizeError = document.getElementById("sizeError");
+      const paymentError = document.getElementById("paymentError");
+
+      // Validation functions
+      function validateFullName() {
+        const fullName = fullNameInput.value.trim();
+        const formGroup = fullNameInput.closest('.form-group');
+        
+        if (fullName === '') {
+          formGroup.classList.add('error');
+          fullNameError.textContent = 'Nama lengkap harus diisi';
+          return false;
+        } else if (fullName.length < 3) {
+          formGroup.classList.add('error');
+          fullNameError.textContent = 'Nama lengkap minimal 3 karakter';
+          return false;
+        } else {
+          formGroup.classList.remove('error');
+          return true;
+        }
+      }
+
+      function validateAddress() {
+        const address = addressInput.value.trim();
+        const formGroup = addressInput.closest('.form-group');
+        
+        if (address === '') {
+          formGroup.classList.add('error');
+          addressError.textContent = 'Alamat tujuan harus diisi';
+          return false;
+        } else if (address.length < 10) {
+          formGroup.classList.add('error');
+          addressError.textContent = 'Alamat terlalu pendek, minimal 10 karakter';
+          return false;
+        } else {
+          formGroup.classList.remove('error');
+          return true;
+        }
+      }
+
+      function validatePhone() {
+        const phone = phoneInput.value.trim();
+        const formGroup = phoneInput.closest('.form-group');
+        const phoneRegex = /^(\+62|62|0)8[1-9][0-9]{6,9}$/;
+        
+        if (phone === '') {
+          formGroup.classList.add('error');
+          phoneError.textContent = 'Nomor WhatsApp harus diisi';
+          return false;
+        } else if (!phoneRegex.test(phone)) {
+          formGroup.classList.add('error');
+          phoneError.textContent = 'Format nomor WhatsApp tidak valid';
+          return false;
+        } else {
+          formGroup.classList.remove('error');
+          return true;
+        }
+      }
+
+      function validateEmail() {
+        const email = emailInput.value.trim();
+        const formGroup = emailInput.closest('.form-group');
+        
+        // Email is optional, so if empty, it's valid
+        if (email === '') {
+          formGroup.classList.remove('error');
+          return true;
+        }
+        
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        
+        if (!emailRegex.test(email)) {
+          formGroup.classList.add('error');
+          emailError.textContent = 'Format email tidak valid';
+          return false;
+        } else {
+          formGroup.classList.remove('error');
+          return true;
+        }
+      }
+
+      function validateSize() {
+        const sizeSelected = Array.from(sizeInputs).some(input => input.checked);
+        const formGroup = sizeInputs[0].closest('.form-group');
+        
+        if (!sizeSelected) {
+          formGroup.classList.add('error');
+          sizeError.textContent = 'Silakan pilih ukuran (wajib)';
+          return false;
+        } else {
+          formGroup.classList.remove('error');
+          return true;
+        }
+      }
+
+      function validatePayment() {
+        const paymentSelected = Array.from(paymentInputs).some(input => input.checked);
+        const formGroup = paymentInputs[0].closest('.form-group');
+        
+        if (!paymentSelected) {
+          formGroup.classList.add('error');
+          paymentError.textContent = 'Silakan pilih metode pembayaran (wajib)';
+          return false;
+        } else {
+          formGroup.classList.remove('error');
+          return true;
+        }
+      }
+
+      // Real-time validation
+      fullNameInput.addEventListener('blur', validateFullName);
+      addressInput.addEventListener('blur', validateAddress);
+      phoneInput.addEventListener('blur', validatePhone);
+      emailInput.addEventListener('blur', validateEmail);
+      
+      sizeInputs.forEach(input => {
+        input.addEventListener('change', () => {
+          validateSize();
+        });
+      });
+      
+      paymentInputs.forEach(input => {
+        input.addEventListener('change', () => {
+          validatePayment();
+        });
+      });
+
+      // Pay button functionality
+      payButton.addEventListener('click', (e) => {
+        e.preventDefault();
+        
+        // Validate all fields
+        const isFullNameValid = validateFullName();
+        const isAddressValid = validateAddress();
+        const isPhoneValid = validatePhone();
+        const isEmailValid = validateEmail();
+        const isSizeValid = validateSize();
+        const isPaymentValid = validatePayment();
+        
+        // Check if all validations pass
+        if (isFullNameValid && isAddressValid && isPhoneValid && 
+            isEmailValid && isSizeValid && isPaymentValid) {
+          
+          // Get selected values
+          const fullName = fullNameInput.value.trim();
+          const address = addressInput.value.trim();
+          const phone = phoneInput.value.trim();
+          const email = emailInput.value.trim();
+          
+          let selectedSize = '';
+          sizeInputs.forEach(input => {
+            if (input.checked) selectedSize = input.value;
+          });
+          
+          let selectedPayment = '';
+          paymentInputs.forEach(input => {
+            if (input.checked) selectedPayment = input.value;
+          });
+          
+          // In a real application, you would send this data to a server
+          console.log('Checkout Data:', {
+            fullName,
+            address,
+            phone,
+            email,
+            size: selectedSize,
+            paymentMethod: selectedPayment,
+            product: 'Premium White T-Shirt',
+            total: 'Rp92.300'
+          });
+          
+          // Show success modal
+          successModal.classList.add('active');
+          document.body.style.overflow = 'hidden';
+        } else {
+          // Scroll to first error
+          const firstError = document.querySelector('.form-group.error');
+          if (firstError) {
+            firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      });
+
+      // Continue button in modal
+      continueButton.addEventListener('click', () => {
+        successModal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+        
+        // In a real application, you would redirect to home page
+        // For now, we'll just reset the form
+        fullNameInput.value = '';
+        addressInput.value = '';
+        phoneInput.value = '';
+        emailInput.value = '';
+        
+        sizeInputs.forEach(input => {
+          input.checked = false;
+        });
+        
+        paymentInputs.forEach(input => {
+          input.checked = false;
+        });
+        
+        // Remove error classes
+        document.querySelectorAll('.form-group').forEach(group => {
+          group.classList.remove('error');
+        });
+        
+        alert('Terima kasih! Anda akan diarahkan ke halaman utama.');
+      });
+
+      // Close modal when clicking outside
+      successModal.addEventListener('click', (e) => {
+        if (e.target === successModal) {
+          successModal.classList.remove('active');
+          document.body.style.overflow = 'auto';
+        }
+      });
+
+      // Close modal with Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && successModal.classList.contains('active')) {
+          successModal.classList.remove('active');
+          document.body.style.overflow = 'auto';
+        }
+      });
+
+      // Auto-format phone number
+      phoneInput.addEventListener('input', (e) => {
+        let value = e.target.value.replace(/\D/g, '');
+        
+        // If starts with 0, keep it
+        if (value.startsWith('0')) {
+          value = '0' + value.substring(1);
+        }
+        // If starts with 62, convert to 0
+        else if (value.startsWith('62')) {
+          value = '0' + value.substring(2);
+        }
+        // If starts with +62, convert to 0
+        else if (value.startsWith('+62')) {
+          value = '0' + value.substring(3);
+        }
+        
+        e.target.value = value;
+      });
+    </script>
+  </body>
+</html>

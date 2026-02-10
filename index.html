@@ -1,0 +1,1811 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Al Ghifari</title>
+    <!-- <link rel="icon" href="img/lou.png" /> -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      /* Reset and Base Styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      :root {
+        --gold-brown: #ff4d00; /* Gold brown color */
+        --dark-brown: #8b4513;
+        --light-gold: #f5deb3;
+        --light-bg: #fff8dc;
+        --dark-text: #333;
+        --light-text: #fff;
+        --success: #28a745;
+        --danger: #dc3545;
+        --warning: #ffc107;
+      }
+
+      body {
+        background-color: var(--light-bg);
+        color: var(--dark-text);
+        line-height: 1.6;
+      }
+
+      /* Navigation Bar */
+      .navbar {
+        background-color: var(--gold-brown);
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+      }
+
+      .logo i {
+        font-size: 2.2rem;
+        color: var(--dark-brown);
+        margin-right: 10px;
+      }
+
+      .logo-text {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--dark-brown);
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+        align-items: center;
+      }
+
+      .nav-menu li {
+        margin-left: 1.5rem;
+      }
+
+      .nav-menu a {
+        text-decoration: none;
+        color: var(--dark-brown);
+        font-weight: 600;
+        font-size: 1.1rem;
+        padding: 0.5rem 0.8rem;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .nav-menu a:hover {
+        background-color: var(--dark-brown);
+        color: var(--light-gold);
+      }
+
+      .search-container {
+        display: flex;
+        align-items: center;
+      }
+
+      .search-input {
+        padding: 0.6rem 1rem;
+        border: none;
+        border-radius: 25px 0 0 25px;
+        width: 250px;
+        font-size: 1rem;
+        background-color: var(--light-gold);
+        transition: all 0.3s;
+      }
+
+      .search-input:focus {
+        outline: none;
+        background-color: white;
+        box-shadow: 0 0 0 2px var(--dark-brown);
+      }
+
+      .search-btn {
+        background-color: var(--dark-brown);
+        color: white;
+        border: none;
+        padding: 0.6rem 1.2rem;
+        border-radius: 0 25px 25px 0;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: background-color 0.3s;
+      }
+
+      .search-btn:hover {
+        background-color: #5a2d0c;
+      }
+
+      .btn-login {
+        background-color: var(--dark-brown);
+        color: var(--light-gold);
+        border: none;
+        padding: 0.6rem 1.5rem;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .btn-login:hover {
+        background-color: #5a2d0c;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.8rem;
+        color: var(--dark-brown);
+        cursor: pointer;
+      }
+
+      /* Search Results Info */
+      .search-results-info {
+        max-width: 1400px;
+        margin: 0 auto 2rem;
+        padding: 0 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .search-results-info h3 {
+        color: var(--dark-brown);
+        font-size: 1.2rem;
+      }
+
+      .search-results-info .results-count {
+        background-color: var(--gold-brown);
+        color: var(--dark-brown);
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-weight: bold;
+      }
+
+      .no-results {
+        text-align: center;
+        padding: 3rem;
+        color: var(--dark-brown);
+        font-size: 1.3rem;
+        grid-column: 1 / -1;
+      }
+
+      /* Container Section */
+      .container {
+        max-width: 1400px;
+        margin: 2rem auto;
+        padding: 0 1.5rem;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 2.5rem;
+        color: var(--dark-brown);
+        font-size: 2.2rem;
+        position: relative;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        width: 100px;
+        height: 4px;
+        background-color: var(--gold-brown);
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      /* Product Grid */
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .product-card {
+        background-color: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        cursor: pointer;
+      }
+
+      .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .product-image {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+      }
+
+      .product-info {
+        padding: 1.5rem;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .product-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 0.8rem;
+        color: var(--dark-brown);
+        flex-grow: 1;
+      }
+
+      .product-price {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--gold-brown);
+        margin-top: auto;
+      }
+      .product-rating {
+        color: #ffd700;
+        margin-bottom: 0.8rem;
+        font-size: 0.9rem;
+      }
+
+      /* Login Modal */
+      .login-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+      }
+
+      .login-modal.active {
+        display: flex;
+      }
+
+      .login-form {
+        background-color: white;
+        border-radius: 15px;
+        width: 100%;
+        max-width: 400px;
+        padding: 2.5rem;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        animation: modalFadeIn 0.3s ease-out;
+      }
+
+      .login-form h2 {
+        color: var(--dark-brown);
+        margin-bottom: 1.5rem;
+        text-align: center;
+        font-size: 1.8rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--dark-brown);
+        font-weight: 600;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border 0.3s;
+      }
+
+      .form-group input:focus {
+        outline: none;
+        border-color: var(--gold-brown);
+        box-shadow: 0 0 0 2px rgba(212, 160, 23, 0.2);
+      }
+
+      .btn-login-submit {
+        width: 100%;
+        background-color: var(--dark-brown);
+        color: white;
+        border: none;
+        padding: 1rem;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-top: 1rem;
+      }
+
+      .btn-login-submit:hover {
+        background-color: #5a2d0c;
+        transform: translateY(-2px);
+      }
+
+      .login-close-btn {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: var(--dark-brown);
+        color: white;
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        font-size: 1.5rem;
+        cursor: pointer;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+      }
+
+      .login-close-btn:hover {
+        background-color: #5a2d0c;
+        transform: rotate(90deg);
+      }
+
+      /* Admin Panel */
+      .admin-panel {
+        display: none;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 100%;
+        max-width: 400px;
+        height: 100%;
+        background-color: white;
+        box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+        z-index: 3000;
+        overflow-y: auto;
+        padding: 2rem;
+      }
+
+      .admin-panel.active {
+        display: block;
+        animation: slideInRight 0.3s ease-out;
+      }
+
+      @keyframes slideInRight {
+        from {
+          transform: translateX(100%);
+        }
+        to {
+          transform: translateX(0);
+        }
+      }
+
+      .admin-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid var(--light-gold);
+      }
+
+      .admin-header h2 {
+        color: var(--dark-brown);
+        font-size: 1.8rem;
+      }
+
+      .admin-close-btn {
+        background: var(--dark-brown);
+        color: white;
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        font-size: 1.5rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+      }
+
+      .admin-close-btn:hover {
+        background-color: #5a2d0c;
+        transform: rotate(90deg);
+      }
+
+      .admin-section {
+        margin-bottom: 2rem;
+      }
+
+      .admin-section h3 {
+        color: var(--dark-brown);
+        margin-bottom: 1rem;
+        font-size: 1.3rem;
+      }
+
+      .admin-stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+
+      .stat-card {
+        background-color: var(--light-bg);
+        padding: 1rem;
+        border-radius: 8px;
+        text-align: center;
+      }
+
+      .stat-card h4 {
+        color: var(--dark-brown);
+        font-size: 1rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .stat-card .stat-value {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--gold-brown);
+      }
+
+      .admin-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .btn-admin-action {
+        background-color: var(--gold-brown);
+        color: var(--dark-brown);
+        border: none;
+        padding: 1rem;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+
+      .btn-admin-action:hover {
+        background-color: #c19113;
+        transform: translateY(-2px);
+      }
+
+      /* Product Detail Modal */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+      }
+
+      .modal-overlay.active {
+        display: flex;
+      }
+
+      .product-detail-modal {
+        background-color: white;
+        border-radius: 15px;
+        width: 100%;
+        max-width: 1000px;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        animation: modalFadeIn 0.3s ease-out;
+      }
+
+      @keyframes modalFadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .modal-close-btn {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: var(--dark-brown);
+        color: white;
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        font-size: 1.5rem;
+        cursor: pointer;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+      }
+
+      .modal-close-btn:hover {
+        background-color: #5a2d0c;
+        transform: rotate(90deg);
+      }
+
+      .modal-content {
+        display: flex;
+        flex-direction: column;
+      }
+
+      @media (min-width: 768px) {
+        .modal-content {
+          flex-direction: row;
+        }
+      }
+
+      .modal-image-container {
+        flex: 1;
+        padding: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--light-bg);
+      }
+
+      .modal-image {
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .modal-info {
+        flex: 1;
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .modal-title {
+        font-size: 2rem;
+        color: var(--dark-brown);
+        margin-bottom: 1rem;
+      }
+
+      .modal-price {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: var(--gold-brown);
+        margin-bottom: 1.5rem;
+      }
+
+      .modal-rating {
+        color: #ffd700;
+        font-size: 1.2rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .modal-description {
+        font-size: 1.1rem;
+        line-height: 1.7;
+        margin-bottom: 2rem;
+        color: #555;
+      }
+
+      .modal-features {
+        margin-bottom: 2rem;
+      }
+
+      .modal-features h4 {
+        font-size: 1.3rem;
+        color: var(--dark-brown);
+        margin-bottom: 1rem;
+      }
+
+      .modal-features ul {
+        list-style-position: inside;
+        padding-left: 0.5rem;
+      }
+
+      .modal-features li {
+        margin-bottom: 0.5rem;
+        color: #555;
+      }
+
+      .modal-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: auto;
+      }
+
+      .btn-buy {
+        flex: 2;
+        background-color: var(--gold-brown);
+        color: var(--dark-brown);
+        border: none;
+        padding: 1rem 2rem;
+        font-size: 1.2rem;
+        font-weight: 700;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8rem;
+      }
+
+      .btn-buy:hover {
+        background-color: #c19113;
+        transform: translateY(-3px);
+        box-shadow: 0 7px 15px rgba(212, 160, 23, 0.3);
+      }
+
+      .btn-wishlist {
+        flex: 1;
+        background-color: white;
+        color: var(--dark-brown);
+        border: 2px solid var(--dark-brown);
+        padding: 1rem;
+        font-size: 1.2rem;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .btn-wishlist:hover {
+        background-color: var(--dark-brown);
+        color: white;
+      }
+
+      /* Footer */
+      .footer {
+        background-color: var(--gold-brown);
+        color: var(--dark-brown);
+        padding: 3rem 2rem 1.5rem;
+        margin-top: 3rem;
+      }
+
+      .footer-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .footer-section h3 {
+        font-size: 1.4rem;
+        margin-bottom: 1.5rem;
+        position: relative;
+        padding-bottom: 0.5rem;
+      }
+
+      .footer-section h3::after {
+        content: "";
+        position: absolute;
+        width: 40px;
+        height: 3px;
+        background-color: var(--dark-brown);
+        bottom: 0;
+        left: 0;
+      }
+
+      .footer-section p,
+      .footer-section li {
+        margin-bottom: 0.8rem;
+        font-size: 1rem;
+      }
+
+      .footer-section ul {
+        list-style: none;
+      }
+
+      .footer-section li a {
+        color: var(--dark-brown);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-section li a:hover {
+        color: #5a2d0c;
+        text-decoration: underline;
+      }
+
+      .payment-methods {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .payment-icon {
+        font-size: 2.2rem;
+        background-color: white;
+        padding: 0.5rem;
+        border-radius: 5px;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .gift-info {
+        background-color: var(--light-gold);
+        padding: 1rem;
+        border-radius: 8px;
+        margin-top: 1rem;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--dark-brown);
+        max-width: 1400px;
+        margin: 0 auto;
+        font-size: 0.9rem;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 1200px) {
+        .products-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .footer-content {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        iframe {
+          width: 80%;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .navbar {
+          padding: 1rem;
+          flex-wrap: wrap;
+        }
+
+        .mobile-menu-btn {
+          display: block;
+        }
+
+        .nav-menu {
+          display: none;
+          flex-direction: column;
+          width: 100%;
+          margin-top: 1rem;
+          background-color: var(--gold-brown);
+          padding: 1rem 0;
+        }
+
+        .nav-menu.active {
+          display: flex;
+        }
+
+        .nav-menu li {
+          margin: 0.5rem 0;
+          width: 100%;
+          text-align: center;
+        }
+
+        .search-container {
+          order: 3;
+          width: 100%;
+          margin-top: 1rem;
+        }
+
+        .search-input {
+          width: 85%;
+        }
+
+        .btn-login {
+          order: 4;
+          margin-top: 1rem;
+          margin-left: auto;
+        }
+
+        .products-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 1.5rem;
+        }
+
+        .footer-content {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+
+        .modal-actions {
+          flex-direction: column;
+        }
+
+        .admin-panel {
+          max-width: 100%;
+        }
+
+        iframe {
+          width: 80%;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .products-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .logo-text {
+          font-size: 1.5rem;
+        }
+
+        .section-title {
+          font-size: 1.8rem;
+        }
+
+        .modal-info {
+          padding: 1.5rem;
+        }
+
+        .modal-title {
+          font-size: 1.6rem;
+        }
+
+        .modal-price {
+          font-size: 1.8rem;
+        }
+
+        .admin-stats {
+          grid-template-columns: 1fr;
+        }
+
+        iframe {
+          width: 80%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="logo">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="logo-text">Al Ghifari </span>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li>
+          <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        </li>
+        <!-- <li>
+          <a href="#"><i class="fas fa-th-list"></i> Categories</a>
+        </li> -->
+        <li>
+          <a href="https://wa.me/+6283836031867"
+            ><i class="fas fa-envelope"></i> Contact</a
+          >
+        </li>
+        <li>
+          <button class="btn-login" id="adminLoginBtn">
+            <i class="fas fa-sign-in-alt"></i>Login
+          </button>
+        </li>
+      </ul>
+
+      <div class="search-container">
+        <input
+          type="text"
+          class="search-input"
+          id="searchInput"
+          placeholder="Search products..."
+        />
+        <button class="search-btn" id="searchBtn">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container">
+      <h2 class="section-title">Products Catalog</h2>
+
+      <!-- Search Results Info -->
+      <div
+        class="search-results-info"
+        id="searchResultsInfo"
+        style="display: none"
+      >
+        <h3>Search Results for: <span id="searchTermDisplay"></span></h3>
+        <div class="results-count">
+          Found: <span id="resultsCount">0</span> Catalog Products
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+        <!-- Products will be populated by JavaScript -->
+      </div>
+    </main>
+
+    <!-- Login Modal -->
+    <div class="login-modal" id="loginModal">
+      <div class="login-form">
+        <button class="login-close-btn" id="loginCloseBtn">
+          <i class="fas fa-times"></i>
+        </button>
+        <h2>Admin Login</h2>
+        <form id="adminLoginForm">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input
+              type="text"
+              id="username"
+              placeholder="Enter admin username"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter password"
+              required
+            />
+          </div>
+          <button type="submit" class="btn-login-submit">
+            <i class="fas fa-sign-in-alt"></i> Login
+          </button>
+        </form>
+        <p
+          style="
+            margin-top: 1rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+          "
+        >
+          Demo credentials: admin / password123
+        </p>
+      </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+      <div class="admin-header">
+        <h2>Admin Dashboard</h2>
+        <button class="admin-close-btn" id="adminCloseBtn">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="admin-section">
+        <h3>Store Statistics</h3>
+        <div class="admin-stats">
+          <div class="stat-card">
+            <h4>Total Products</h4>
+            <div class="stat-value" id="totalProducts">6</div>
+          </div>
+          <div class="stat-card">
+            <h4>Visitors Today</h4>
+            <div class="stat-value">142</div>
+          </div>
+          <div class="stat-card">
+            <h4>Orders Today</h4>
+            <div class="stat-value">18</div>
+          </div>
+          <div class="stat-card">
+            <h4>Revenue Today</h4>
+            <div class="stat-value">Rp2.1M</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <h3>Quick Actions</h3>
+        <div class="admin-actions">
+          <button class="btn-admin-action" id="addProductBtn">
+            <i class="fas fa-plus"></i> Add New Product
+          </button>
+          <button class="btn-admin-action" id="manageOrdersBtn">
+            <i class="fas fa-clipboard-list"></i> Manage Orders
+          </button>
+          <button class="btn-admin-action" id="viewAnalyticsBtn">
+            <i class="fas fa-chart-line"></i> View Analytics
+          </button>
+          <button class="btn-admin-action" id="logoutBtn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <h3>Recent Orders</h3>
+        <p style="color: #666; font-style: italic">
+          Order management functionality would be implemented here.
+        </p>
+      </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal-overlay" id="productDetailModal">
+      <div class="product-detail-modal">
+        <button class="modal-close-btn" id="modalCloseBtn">
+          <i class="fas fa-times"></i>
+        </button>
+        <div class="modal-content">
+          <div class="modal-image-container">
+            <img
+              id="modalProductImage"
+              src=""
+              alt="Product Image"
+              class="modal-image"
+            />
+          </div>
+          <div class="modal-info">
+            <h2 id="modalProductTitle" class="modal-title">Product Title</h2>
+            <div id="modalProductRating" class="modal-rating"></div>
+            <p id="modalProductPrice" class="modal-price">Rp0</p>
+
+            <div class="modal-description">
+              <p id="modalProductDescription">
+                Deskripsi produk akan ditampilkan di sini.
+              </p>
+            </div>
+
+            <div class="modal-features">
+              <h4>Fitur Produk:</h4>
+              <ul id="modalProductFeatures">
+                <li>Material berkualitas tinggi</li>
+                <li>Desain yang nyaman dipakai</li>
+                <li>Perawatan mudah</li>
+              </ul>
+            </div>
+
+            <div class="modal-actions">
+              <button class="btn-buy" id="buyButton">
+                <i class="fas fa-shopping-cart"></i> Beli Sekarang
+              </button>
+              <button class="btn-wishlist" id="wishlistButton">
+                <i class="far fa-heart"></i> Wishlist
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Al Ghifari</h3>
+          <p>
+            Pasar online terpercaya Anda untuk produk berkualitas dengan harga
+            terjangkau.
+          </p>
+          <div class="gift-info">
+            <p><strong>Gift Services Available!</strong></p>
+            <p>
+              Kami menawarkan layanan pembungkus kado dan pengiriman langsung ke
+              penerima. Sangat cocok untuk ulang tahun, hari raya, dan acara
+              spesial.
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Size chart</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>Customer Service</h3>
+          <ul>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Pengiriman</a></li>
+            
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>Payment Methods</h3>
+          <p>We accept all major payment methods:</p>
+          <div class="payment-methods">
+            <i class="fab fa-cc-visa payment-icon" style="color: #1a1f71"></i>
+            <i
+              class="fab fa-cc-mastercard payment-icon"
+              style="color: #eb001b"
+            ></i>
+            <i class="fab fa-cc-paypal payment-icon" style="color: #003087"></i>
+            <i class="fab fa-cc-apple-pay payment-icon" style="color: #000"></i>
+            <i
+              class="fab fa-cc-amazon-pay payment-icon"
+              style="color: #ff9900"
+            ></i>
+            <i
+              class="fab fa-google-pay payment-icon"
+              style="color: #4285f4"
+            ></i>
+          </div>
+          <p>Secure payment processing with 256-bit encryption.</p>
+        </div>
+      </div>
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3958.3882934264916!2d110.39865657499908!3d-7.19646069280889!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7087730dc51f39%3A0xd65f17a711f1268f!2sAl%20Ghifari%20Konveksi!5e0!3m2!1sid!2sid!4v1770720675906!5m2!1sid!2sid"
+        width="600"
+        height="450"
+        style="border: 0"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe
+      >"
+
+      <div class="footer-bottom">
+        <p>
+          &copy; 2026 Al Ghifari. All rights reserved. | Designed with
+          <i class="fas fa-heart" style="color: #8b4513"></i>
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Product data
+      const products = {
+        1: {
+          id: 1,
+          title: "Premium White T-Shirt",
+          price: "Rp74.800",
+          priceValue: 74800,
+          image:
+            "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+          rating: 4,
+          description:
+            "Kaos putih premium dengan bahan katun 100% yang lembut dan nyaman. Desain klasik yang cocok untuk berbagai kesempatan, dari casual hingga semi-formal.",
+          features: [
+            "Bahan katun 100% berkualitas tinggi",
+            "Potongan slim fit yang modern",
+            "Tahan lama dengan perawatan mudah",
+            "Cocok untuk pria dan wanita",
+            "Tersedia dalam berbagai ukuran",
+          ],
+        },
+        2: {
+          id: 2,
+          title: "Classic Black T-Shirt",
+          price: "Rp76.300",
+          priceValue: 76300,
+          image:
+            "https://images.unsplash.com/photo-1618354691438-25bc04584c23?q=80&w=1430&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+          rating: 4,
+          description:
+            "Kaos hitam klasik dengan bahan yang tidak mudah luntur. Desain simple namun elegan, sangat cocok untuk tampilan sehari-hari yang stylish.",
+          features: [
+            "Bahan katun ringan dan breathable",
+            "Warna hitam pekat yang tidak mudah pudar",
+            "Jahitan rapi dan kuat",
+            "Neckline yang pas dan nyaman",
+            "Bisa dipadukan dengan berbagai outfit",
+          ],
+        },
+        3: {
+          id: 3,
+          title: "White t-Shirt",
+          price: "Rp89.200",
+          priceValue: 89200,
+          image:
+            "https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+          rating: 5,
+          description:
+            "Kemeja polo hitam dengan bahan pique katun yang memberikan kesan premium. Cocok untuk acara formal maupun casual dengan kerah yang rapi.",
+          features: [
+            "Bahan pique katun premium",
+            "Kerah polo dengan 3 kancing",
+            "Logo bordir halus di dada kiri",
+            "Potongan regular fit yang nyaman",
+            "Cocok untuk kerja dan acara santai",
+          ],
+        },
+        4: {
+          id: 4,
+          title: "Jaket Parasit Premium",
+          price: "Rp91.900",
+          priceValue: 91900,
+          image:
+            "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+          rating: 4,
+          description:
+            "Kemeja polo putih dengan desain modern dan bahan yang mudah menyerap keringat. Memberikan tampilan fresh dan bersih untuk berbagai kesempatan.",
+          features: [
+            "Bahan katun pique berkualitas",
+            "Warna putih yang tidak transparan",
+            "Desain kerah yang stylish",
+            "Tahan terhadap kerutan",
+            "Perawatan mudah dengan mesin cuci",
+          ],
+        },
+        5: {
+          id: 5,
+          title: "Black Dress Shirt",
+          price: "Rp107.400",
+          priceValue: 107400,
+          image:
+            "https://images.unsplash.com/photo-1688685567160-9c04fe1edf66?q=80&w=1374&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+          rating: 4,
+          description:
+            "Kemeja formal hitam dengan bahan oxford yang memberikan kesan elegan dan profesional. Cocok untuk presentasi, meeting, atau acara formal lainnya.",
+          features: [
+            "Bahan oxford katun premium",
+            "Klasik dengan single cuff",
+            "Kancing mother of pearl",
+            "Potongan slim fit modern",
+            "Cocok dengan dasi atau tanpa dasi",
+          ],
+        },
+        6: {
+          id: 6,
+          title: "Essential Black T-Shirt",
+          price: "Rp76.300",
+          priceValue: 76300,
+          image:
+            "https://images.unsplash.com/photo-1726140872004-850c80900ae3?q=80&w=1374&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+          rating: 4,
+          description:
+            "Kaos hitam essential dengan bahan ringan dan nyaman. Desain basic yang wajib dimiliki untuk mix and match dengan berbagai jenis pakaian lainnya.",
+          features: [
+            "Bahan katun combed 30s",
+            "Potongan regular fit universal",
+            "Neckline rib yang elastis",
+            "Tidak mudah melar setelah dicuci",
+            "Harga terjangkau dengan kualitas terjamin",
+          ],
+        },
+        7: {
+          id: 1,
+          title: "Premium White T-Shirt",
+          price: "Rp74.800",
+          priceValue: 74800,
+          image:
+            "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+          rating: 4,
+          description:
+            "Kaos putih premium dengan bahan katun 100% yang lembut dan nyaman. Desain klasik yang cocok untuk berbagai kesempatan, dari casual hingga semi-formal.",
+          features: [
+            "Bahan katun 100% berkualitas tinggi",
+            "Potongan slim fit yang modern",
+            "Tahan lama dengan perawatan mudah",
+            "Cocok untuk pria dan wanita",
+            "Tersedia dalam berbagai ukuran",
+          ],
+        },
+        8: {
+          id: 2,
+          title: "Classic Black T-Shirt",
+          price: "Rp76.300",
+          priceValue: 76300,
+          image:
+            "https://images.unsplash.com/photo-1618354691438-25bc04584c23?q=80&w=1430&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+          rating: 4,
+          description:
+            "Kaos hitam klasik dengan bahan yang tidak mudah luntur. Desain simple namun elegan, sangat cocok untuk tampilan sehari-hari yang stylish.",
+          features: [
+            "Bahan katun ringan dan breathable",
+            "Warna hitam pekat yang tidak mudah pudar",
+            "Jahitan rapi dan kuat",
+            "Neckline yang pas dan nyaman",
+            "Bisa dipadukan dengan berbagai outfit",
+          ],
+        },
+        9: {
+          id: 3,
+          title: "White t-Shirt",
+          price: "Rp89.200",
+          priceValue: 89200,
+          image:
+            "https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+          rating: 5,
+          description:
+            "Kemeja polo hitam dengan bahan pique katun yang memberikan kesan premium. Cocok untuk acara formal maupun casual dengan kerah yang rapi.",
+          features: [
+            "Bahan pique katun premium",
+            "Kerah polo dengan 3 kancing",
+            "Logo bordir halus di dada kiri",
+            "Potongan regular fit yang nyaman",
+            "Cocok untuk kerja dan acara santai",
+          ],
+        },
+        10: {
+          id: 4,
+          title: "Jaket Parasit Premium",
+          price: "Rp91.900",
+          priceValue: 91900,
+          image:
+            "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+          rating: 4,
+          description:
+            "Kemeja polo putih dengan desain modern dan bahan yang mudah menyerap keringat. Memberikan tampilan fresh dan bersih untuk berbagai kesempatan.",
+          features: [
+            "Bahan katun pique berkualitas",
+            "Warna putih yang tidak transparan",
+            "Desain kerah yang stylish",
+            "Tahan terhadap kerutan",
+            "Perawatan mudah dengan mesin cuci",
+          ],
+        },
+        11: {
+          id: 5,
+          title: "Black Dress Shirt",
+          price: "Rp107.400",
+          priceValue: 107400,
+          image:
+            "https://images.unsplash.com/photo-1688685567160-9c04fe1edf66?q=80&w=1374&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+          rating: 4,
+          description:
+            "Kemeja formal hitam dengan bahan oxford yang memberikan kesan elegan dan profesional. Cocok untuk presentasi, meeting, atau acara formal lainnya.",
+          features: [
+            "Bahan oxford katun premium",
+            "Klasik dengan single cuff",
+            "Kancing mother of pearl",
+            "Potongan slim fit modern",
+            "Cocok dengan dasi atau tanpa dasi",
+          ],
+        },
+        12: {
+          id: 6,
+          title: "Essential Black T-Shirt",
+          price: "Rp76.300",
+          priceValue: 76300,
+          image:
+            "https://images.unsplash.com/photo-1726140872004-850c80900ae3?q=80&w=1374&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+          rating: 4,
+          description:
+            "Kaos hitam essential dengan bahan ringan dan nyaman. Desain basic yang wajib dimiliki untuk mix and match dengan berbagai jenis pakaian lainnya.",
+          features: [
+            "Bahan katun combed 30s",
+            "Potongan regular fit universal",
+            "Neckline rib yang elastis",
+            "Tidak mudah melar setelah dicuci",
+            "Harga terjangkau dengan kualitas terjamin",
+          ],
+        },
+         13: {
+          id: 5,
+          title: "Black Dress Shirt",
+          price: "Rp107.400",
+          priceValue: 107400,
+          image:
+            "https://images.unsplash.com/photo-1688685567160-9c04fe1edf66?q=80&w=1374&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+          rating: 4,
+          description:
+            "Kemeja formal hitam dengan bahan oxford yang memberikan kesan elegan dan profesional. Cocok untuk presentasi, meeting, atau acara formal lainnya.",
+          features: [
+            "Bahan oxford katun premium",
+            "Klasik dengan single cuff",
+            "Kancing mother of pearl",
+            "Potongan slim fit modern",
+            "Cocok dengan dasi atau tanpa dasi",
+          ],
+        },
+        14: {
+          id: 6,
+          title: "Essential Black T-Shirt",
+          price: "Rp76.300",
+          priceValue: 76300,
+          image:
+            "https://images.unsplash.com/photo-1726140872004-850c80900ae3?q=80&w=1374&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+          rating: 4,
+          description:
+            "Kaos hitam essential dengan bahan ringan dan nyaman. Desain basic yang wajib dimiliki untuk mix and match dengan berbagai jenis pakaian lainnya.",
+          features: [
+            "Bahan katun combed 30s",
+            "Potongan regular fit universal",
+            "Neckline rib yang elastis",
+            "Tidak mudah melar setelah dicuci",
+            "Harga terjangkau dengan kualitas terjamin",
+          ],
+        },
+      };
+
+      // DOM Elements
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const navMenu = document.getElementById("navMenu");
+      const searchInput = document.getElementById("searchInput");
+      const searchBtn = document.getElementById("searchBtn");
+      const productsGrid = document.getElementById("productsGrid");
+      const searchResultsInfo = document.getElementById("searchResultsInfo");
+      const searchTermDisplay = document.getElementById("searchTermDisplay");
+      const resultsCount = document.getElementById("resultsCount");
+
+      // Modal Elements
+      const productDetailModal = document.getElementById("productDetailModal");
+      const modalCloseBtn = document.getElementById("modalCloseBtn");
+      const buyButton = document.getElementById("buyButton");
+      const wishlistButton = document.getElementById("wishlistButton");
+
+      // Admin Elements
+      const adminLoginBtn = document.getElementById("adminLoginBtn");
+      const loginModal = document.getElementById("loginModal");
+      const loginCloseBtn = document.getElementById("loginCloseBtn");
+      const adminLoginForm = document.getElementById("adminLoginForm");
+      const adminPanel = document.getElementById("adminPanel");
+      const adminCloseBtn = document.getElementById("adminCloseBtn");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const addProductBtn = document.getElementById("addProductBtn");
+      const manageOrdersBtn = document.getElementById("manageOrdersBtn");
+      const viewAnalyticsBtn = document.getElementById("viewAnalyticsBtn");
+      const totalProducts = document.getElementById("totalProducts");
+
+      // Current state
+      let isAdminLoggedIn = false;
+      let currentSearchTerm = "";
+      let filteredProducts = Object.values(products);
+
+      // Initialize the page
+      document.addEventListener("DOMContentLoaded", () => {
+        renderProducts(filteredProducts);
+        updateProductCount();
+      });
+
+      // Mobile menu toggle
+      mobileMenuBtn.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
+        const icon = mobileMenuBtn.querySelector("i");
+        if (navMenu.classList.contains("active")) {
+          icon.classList.remove("fa-bars");
+          icon.classList.add("fa-times");
+        } else {
+          icon.classList.remove("fa-times");
+          icon.classList.add("fa-bars");
+        }
+      });
+
+      // Close mobile menu when clicking on a link
+      const navLinks = document.querySelectorAll(".nav-menu a");
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          navMenu.classList.remove("active");
+          const icon = mobileMenuBtn.querySelector("i");
+          icon.classList.remove("fa-times");
+          icon.classList.add("fa-bars");
+        });
+      });
+
+      // Search functionality
+      function performSearch() {
+        currentSearchTerm = searchInput.value.trim().toLowerCase();
+
+        if (currentSearchTerm) {
+          // Filter products by title and price
+          filteredProducts = Object.values(products).filter((product) => {
+            // Search in title
+            const titleMatch = product.title
+              .toLowerCase()
+              .includes(currentSearchTerm);
+
+            // Search in price (convert to string and search)
+            const priceMatch = product.price
+              .toLowerCase()
+              .includes(currentSearchTerm);
+
+            // Also try to parse price if search term is numeric
+            const searchNumber = parseInt(currentSearchTerm.replace(/\D/g, ""));
+            const priceNumberMatch =
+              !isNaN(searchNumber) &&
+              product.priceValue <= searchNumber + 10000 &&
+              product.priceValue >= Math.max(0, searchNumber - 10000);
+
+            return titleMatch || priceMatch || priceNumberMatch;
+          });
+
+          // Update search results info
+          searchTermDisplay.textContent = currentSearchTerm;
+          resultsCount.textContent = filteredProducts.length;
+          searchResultsInfo.style.display = "flex";
+        } else {
+          // If search is empty, show all products
+          filteredProducts = Object.values(products);
+          searchResultsInfo.style.display = "none";
+        }
+
+        // Render filtered products
+        renderProducts(filteredProducts);
+        updateProductCount();
+      }
+
+      searchBtn.addEventListener("click", performSearch);
+
+      searchInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") {
+          performSearch();
+        }
+      });
+
+      // Clear search when input is cleared
+      searchInput.addEventListener("input", () => {
+        if (searchInput.value.trim() === "") {
+          currentSearchTerm = "";
+          filteredProducts = Object.values(products);
+          renderProducts(filteredProducts);
+          searchResultsInfo.style.display = "none";
+          updateProductCount();
+        }
+      });
+
+      // Function to render products
+      function renderProducts(productsArray) {
+        productsGrid.innerHTML = "";
+
+        if (productsArray.length === 0) {
+          productsGrid.innerHTML = `
+            <div class="no-results">
+              <i class="fas fa-search" style="font-size: 3rem; margin-bottom: 1rem; color: var(--gold-brown);"></i>
+              <p>No products found for "${currentSearchTerm}".</p>
+              <p style="margin-top: 1rem;">Try a different search term.</p>
+              <button id="clearSearchBtn" style="margin-top: 1.5rem; padding: 0.8rem 2rem; background-color: var(--gold-brown); color: var(--dark-brown); border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">
+                Clear Search
+              </button>
+            </div>
+          `;
+
+          // Add event listener to clear search button
+          const clearSearchBtn = document.getElementById("clearSearchBtn");
+          if (clearSearchBtn) {
+            clearSearchBtn.addEventListener("click", () => {
+              searchInput.value = "";
+              currentSearchTerm = "";
+              filteredProducts = Object.values(products);
+              renderProducts(filteredProducts);
+              searchResultsInfo.style.display = "none";
+              updateProductCount();
+            });
+          }
+        } else {
+          productsArray.forEach((product) => {
+            const productCard = document.createElement("div");
+            productCard.className = "product-card";
+            productCard.setAttribute("data-product-id", product.id);
+
+            productCard.innerHTML = `
+              <img
+                src="${product.image}"
+                alt="${product.title}"
+                class="product-image"
+              />
+              <div class="product-info">
+                <div class="product-rating">
+                  ${createStarRating(product.rating)}
+                </div>
+                <h3 class="product-title">${product.title}</h3>
+                <p class="product-price">${product.price}</p>
+              </div>
+            `;
+
+            productCard.addEventListener("click", () => {
+              showProductDetail(product.id);
+            });
+
+            productsGrid.appendChild(productCard);
+          });
+        }
+      }
+
+      // Function to create star rating
+      function createStarRating(rating) {
+        let stars = "";
+        for (let i = 1; i <= 5; i++) {
+          if (i <= rating) {
+            stars += '<i class="fas fa-star"></i>';
+          } else {
+            stars += '<i class="far fa-star"></i>';
+          }
+        }
+        return stars;
+      }
+
+      // Function to update product count
+      function updateProductCount() {
+        totalProducts.textContent = filteredProducts.length;
+      }
+
+      // Function to show product detail
+      function showProductDetail(productId) {
+        const product = products[productId];
+        if (!product) return;
+
+        // Update modal content
+        document.getElementById("modalProductImage").src = product.image;
+        document.getElementById("modalProductImage").alt = product.title;
+        document.getElementById("modalProductTitle").textContent =
+          product.title;
+        document.getElementById("modalProductPrice").textContent =
+          product.price;
+        document.getElementById("modalProductDescription").textContent =
+          product.description;
+
+        // Update star rating
+        document.getElementById("modalProductRating").innerHTML =
+          createStarRating(product.rating);
+
+        // Update features list
+        const featuresList = document.getElementById("modalProductFeatures");
+        featuresList.innerHTML = "";
+        product.features.forEach((feature) => {
+          const li = document.createElement("li");
+          li.textContent = feature;
+          featuresList.appendChild(li);
+        });
+
+        // Update buy button
+        buyButton.onclick = () => {
+          window.location.href = "chekout.html";
+        };
+
+        // Update wishlist button
+        let isInWishlist = false;
+        wishlistButton.onclick = () => {
+          isInWishlist = !isInWishlist;
+          const icon = wishlistButton.querySelector("i");
+          if (isInWishlist) {
+            icon.classList.remove("far");
+            icon.classList.add("fas");
+            wishlistButton.innerHTML =
+              '<i class="fas fa-heart"></i> In Wishlist';
+            alert(`${product.title} telah ditambahkan ke wishlist!`);
+          } else {
+            icon.classList.remove("fas");
+            icon.classList.add("far");
+            wishlistButton.innerHTML = '<i class="far fa-heart"></i> Wishlist';
+            alert(`${product.title} telah dihapus dari wishlist!`);
+          }
+        };
+
+        // Show modal
+        productDetailModal.classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+
+      // Close modal when close button is clicked
+      modalCloseBtn.addEventListener("click", () => {
+        productDetailModal.classList.remove("active");
+        document.body.style.overflow = "auto";
+      });
+
+      // Close modal when clicking outside the modal content
+      productDetailModal.addEventListener("click", (e) => {
+        if (e.target === productDetailModal) {
+          productDetailModal.classList.remove("active");
+          document.body.style.overflow = "auto";
+        }
+      });
+
+      // Close modal with Escape key
+      document.addEventListener("keydown", (e) => {
+        if (
+          e.key === "Escape" &&
+          productDetailModal.classList.contains("active")
+        ) {
+          productDetailModal.classList.remove("active");
+          document.body.style.overflow = "auto";
+        }
+      });
+
+      // Admin Login functionality
+      adminLoginBtn.addEventListener(
+        "click",
+        () => {
+          window.location.href = "login.html";
+        },
+        // {
+        //         loginModal.classList.add("active");
+        //         document.body.style.overflow = "hidden";
+        //       }
+      );
+
+      loginCloseBtn.addEventListener("click", () => {
+        loginModal.classList.remove("active");
+        document.body.style.overflow = "auto";
+      });
+
+      adminLoginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+
+        // Simple authentication (in a real app, this would be server-side)
+        if (username === "admin" && password === "password123") {
+          isAdminLoggedIn = true;
+          loginModal.classList.remove("active");
+          adminPanel.classList.add("active");
+          document.body.style.overflow = "hidden";
+
+          // Show success message
+          alert("Admin login successful! Welcome to the admin panel.");
+        } else {
+          alert("Invalid username or password. Try: admin / password123");
+        }
+      });
+
+      // Close admin panel
+      adminCloseBtn.addEventListener("click", () => {
+        adminPanel.classList.remove("active");
+        document.body.style.overflow = "auto";
+      });
+
+      // Logout functionality
+      logoutBtn.addEventListener("click", () => {
+        isAdminLoggedIn = false;
+        adminPanel.classList.remove("active");
+        document.body.style.overflow = "auto";
+        alert("You have been logged out.");
+      });
+
+      // Admin action buttons
+      addProductBtn.addEventListener("click", () => {
+        alert("Add Product feature would open a form to add new products.");
+      });
+
+      manageOrdersBtn.addEventListener("click", () => {
+        alert(
+          "Order Management panel would open with order list and controls.",
+        );
+      });
+
+      viewAnalyticsBtn.addEventListener("click", () => {
+        alert(
+          "Analytics dashboard would show sales, traffic, and performance data.",
+        );
+      });
+    </script>
+  </body>
+</html>
